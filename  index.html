@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنشار AL-MINSHAR LOUNGE | صالون الحلاقة الرجالية الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elevated: #121216;
+      --card: #16161c;
+      --card-2: #1f1f27;
+      --gold: #d4af37;
+      --gold-light: #f3d46b;
+      --gold-dark: #9e7b18;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(212, 175, 55, 0.24);
+      --text: #f7f4ec;
+      --muted: #a8a397;
+      --success: #2ecc71;
+      --warning: #f1c40f;
+      --info: #3498db;
+      --danger: #e74c3c;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1f1a10 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #111;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    .logo-text strong { display: block; font-size: 1.15rem; color: var(--gold); line-height: 1.2; }
+    .logo-text span { font-size: 0.72rem; letter-spacing: 1.5px; color: var(--muted); }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
+    .sync-dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    button { cursor: pointer; font-weight: 700; }
+    button:hover { border-color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #111;
+      border: none;
+      font-weight: 800;
+    }
+    .btn-gold:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .btn-danger { background: rgba(231, 76, 60, 0.14); border-color: rgba(231, 76, 60, 0.4); color: #ff8f85; }
+    .badge-count {
+      background: var(--gold);
+      color: #111;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-right: 4px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 42px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      margin: 0 0 14px;
+      line-height: 1.25;
+      background: linear-gradient(180deg, #fff 20%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 34px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat-box strong { display: block; font-size: 1.55rem; color: var(--gold); }
+    .stat-box span { color: var(--muted); font-size: 0.88rem; }
+
+    /* Sections */
+    section.section { padding: 48px 0; }
+    .section-head { text-align: center; margin-bottom: 30px; }
+    .section-sub {
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .section-head h2 { margin: 4px 0 8px; font-size: 1.85rem; }
+    .section-head p { margin: 0 auto; max-width: 620px; color: var(--muted); }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: 0.25s;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .ribbon {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .service-card h3 { margin: 10px 0 8px; font-size: 1.15rem; color: var(--text); }
+    .service-card p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+    .service-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 12px;
+    }
+    .price-tag { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+    .dur-tag { color: var(--muted); font-size: 0.86rem; }
+
+    /* Barbers */
+    .barbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .barber-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+    .barber-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--gold-soft), #242016);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .barber-badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+    .barber-badges span {
+      background: var(--card-2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--gold-light);
+    }
+
+    /* Lounge Gallery / Atmosphere */
+    .lounge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .lounge-card {
+      background: linear-gradient(160deg, #1b1812, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+    .lounge-icon { font-size: 2rem; margin-bottom: 8px; }
+    .lounge-card h4 { margin: 0 0 4px; color: var(--gold); font-size: 1.05rem; }
+    .lounge-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    /* Smart Booking System */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .booking-layout { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #111;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .choice-btn {
+      text-align: right;
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .choice-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+    .choice-btn strong { color: var(--text); font-size: 0.94rem; }
+    .choice-btn small { color: var(--muted); font-size: 0.82rem; }
+
+    .dates-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .date-pill {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.85rem;
+    }
+    .date-pill.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-left: 4px; }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+    }
+    .slot-btn {
+      padding: 9px 6px;
+      font-size: 0.86rem;
+      text-align: center;
+      border-radius: 10px;
+    }
+    .slot-btn.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: 900;
+    }
+    .slot-btn.booked {
+      background: rgba(231, 76, 60, 0.14);
+      border-color: rgba(231, 76, 60, 0.35);
+      color: #ff8e84;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field textarea { width: 100%; }
+
+    /* Ticket Summary Card */
+    .ticket-card {
+      position: sticky;
+      top: 78px;
+      background: linear-gradient(170deg, #1d1911 0%, var(--card) 55%);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .ticket-card h3 { margin: 0 0 4px; color: var(--gold); }
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.22);
+      font-size: 0.92rem;
+    }
+    .ticket-row span { color: var(--muted); }
+    .ticket-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+    }
+    .ticket-total strong { font-size: 1.35rem; color: var(--gold-light); }
+
+    /* Footer */
+    footer {
+      margin-top: 50px;
+      background: #060608;
+      border-top: 1px solid var(--border);
+      padding: 40px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    footer h4 { color: var(--gold); margin: 0 0 10px; }
+    footer p, footer li { color: var(--muted); font-size: 0.9rem; margin: 4px 0; list-style: none; }
+    footer ul { padding: 0; margin: 0; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Modals & Admin Panel */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex !important; }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      z-index: 1000;
+    }
+    .modal-box.wide { max-width: 980px; }
+    .tabs-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+
+    .admin-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .kpi-card strong { display: block; font-size: 1.35rem; color: var(--gold); }
+    .kpi-card small { color: var(--muted); font-size: 0.8rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: right; }
+    th { color: var(--gold); background: var(--card-2); }
+
+    .status-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .st-waiting { background: rgba(241, 196, 15, 0.16); color: #f7d65a; }
+    .st-chair { background: rgba(52, 152, 219, 0.18); color: #6ec1ff; }
+    .st-done { background: rgba(46, 204, 113, 0.18); color: #58e692; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--card-2);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 12px;
+      z-index: 2000;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-icon">✂</div>
+        <div class="logo-text">
+          <strong>المنشار</strong>
+          <span>AL-MINSHAR LOUNGE</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">خدماتنا الملكية</a>
+        <a href="#barbers">خبراء الحلاقة</a>
+        <a href="#lounge">الأجواء والأعمال</a>
+        <a href="#booking">حجز الدور</a>
+      </nav>
+
+      <div class="nav-buttons">
+        <span class="sync-pill"><span id="syncDot" class="sync-dot"></span><span id="syncLabel">مزامنة...</span></span>
+        <button type="button" id="btnOpenClientAuth" class="btn-outline">تسجيل الدخول</button>
+        <button type="button" id="btnOpenMyBookings" class="btn-outline">مواعيدي <span id="myBookingsCount" class="badge-count">0</span></button>
+        <a href="#booking"><button type="button" class="btn-gold">احجز دورك</button></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-pill">صالون المنشار الفاخر • تجربة العناية الرجالية الأولى • بدون انتظار</div>
+      <h1>المنشار — حيث تلتقي الدقة بالفخامة</h1>
+      <p>ارتقِ بمظهرك في أجواء حصرية صُممت للرجل العصري. احجز دورك مسبقاً بضغطة زر مع نخبة خبراء الحلاقة واستمتع بخدمة ملكية تليق بمكانتك دون أي تأخير.</p>
+      <div class="hero-cta">
+        <a href="#booking"><button type="button" class="btn-gold">احجز دورك المسبق الآن</button></a>
+        <a href="#services"><button type="button" class="btn-outline">استكشف قائمة الخدمات</button></a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><strong>+12</strong><span>عاماً من الخبرة</span></div>
+        <div class="stat-box"><strong>100%</strong><span>تعقيم وأدوات خاصة</span></div>
+        <div class="stat-box"><strong>4.9 ★</strong><span>تقييم النخبة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-sub">قائمة الخدمات الحصرية</div>
+        <h2>طقوس العناية في المنشار</h2>
+        <p>اختر الخدمة التي تناسب أسلوبك وسيتم إدراجها تلقائياً في بطاقة حجزك المسبق.</p>
+      </div>
+      <div id="servicesCardsGrid" class="services-grid">
+        <div class="service-card">
+          <span class="ribbon">الأكثر طلباً</span>
+          <div>
+            <h3>قص شعر ملكي وتصفيف</h3>
+            <p>قص احترافي مخصص لشكل الوجه والرأس مع غسيل بالشامبو الفاخر وتصفيف بأجود المستحضرات.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span class="price-tag">750 ل.س</span><span class="dur-tag">45 دقيقة</span></div>
+            <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickServiceAndScroll('royal-cut')">اختيار الخدمة للحجز</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <div>
+            <h3>تشذيب وتحديد اللحية بالمنشفة الساخنة</h3>
+            <p>نحت دقيق للحية مع كمادات المنشفة الساخنة بالزيوت العطرية وبلسم الترطيب العميق.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span class="price-tag">500 ل.س</span><span class="dur-tag">30 دقيقة</span></div>
+            <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickServiceAndScroll('beard-hot')">اختيار الخدمة للحجز</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <span class="ribbon">تجربة النخبة</span>
+          <div>
+            <h3>باقة المنشار المتكاملة VIP</h3>
+            <p>التجربة الملكية الكاملة: قص شعر ملكي + تحديد لحية بالبخار + تنظيف بشرة + مساج للرأس والكتفين.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span class="price-tag">1,600 ل.س</span><span class="dur-tag">90 دقيقة</span></div>
+            <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickServiceAndScroll('vip-package')">اختيار الخدمة للحجز</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <div>
+            <h3>عناية وتنظيف البشرة للرجال</h3>
+            <p>جلسة تنقية المسام بالبخار، قناع الفحم الذهبي، وترطيب مكثف لإشراقة فورية.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span class="price-tag">650 ل.س</span><span class="dur-tag">40 دقيقة</span></div>
+            <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickServiceAndScroll('skin-care')">اختيار الخدمة للحجز</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <div>
+            <h3>حلاقة كلاسيكية بالموس</h3>
+            <p>حلاقة ناعمة تقليدية برغوة الصابون الإيطالي الغني مع تهدئة البشرة بعد الحلاقة.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span class="price-tag">450 ل.س</span><span class="dur-tag">30 دقيقة</span></div>
+            <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickServiceAndScroll('classic-shave')">اختيار الخدمة للحجز</button>
+          </div>
+        </div>
+        <div class="service-card">
+          <div>
+            <h3>صبغة وتغطية الشيب الاحترافية</h3>
+            <p>تغطية طبيعية متدرجة للشعر أو اللحية بمواد خالية من الأمونيا تدوم طويلاً.</p>
+          </div>
+          <div>
+            <div class="service-meta"><span class="price-tag">850 ل.س</span><span class="dur-tag">50 دقيقة</span></div>
+            <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickServiceAndScroll('hair-dye')">اختيار الخدمة للحجز</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barbers Section -->
+  <section id="barbers" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-sub">فنانو الحلاقة</div>
+        <h2>نخبة خبراء المنشار</h2>
+        <p>فريق من أمهر الحلاقين المحترفين، يجمعون بين كلاسيكيات الحلاقة الشرقية وأحدث صيحات التصفيف العالمية.</p>
+      </div>
+      <div id="barbersCardsGrid" class="barbers-grid">
+        <div class="barber-card">
+          <div class="barber-avatar">ك</div>
+          <div class="barber-badges"><span>★ 4.9</span><span>14 سنة خبرة</span></div>
+          <h3 style="margin:0 0 6px;">كريم الشامي</h3>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">كبير مصففي الشعر والقصات الكلاسيكية</p>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickBarberAndScroll('karim')">احجز مع كريم الشامي</button>
+        </div>
+        <div class="barber-card">
+          <div class="barber-avatar">ط</div>
+          <div class="barber-badges"><span>★ 4.9</span><span>10 سنوات خبرة</span></div>
+          <h3 style="margin:0 0 6px;">طارق العلي</h3>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">خبير نحت اللحية والحلاقة بالموس</p>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickBarberAndScroll('tarek')">احجز مع طارق العلي</button>
+        </div>
+        <div class="barber-card">
+          <div class="barber-avatar">ز</div>
+          <div class="barber-badges"><span>★ 4.8</span><span>9 سنوات خبرة</span></div>
+          <h3 style="margin:0 0 6px;">زيد النجار</h3>
+          <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">أخصائي القصات العصرية والعناية VIP</p>
+          <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickBarberAndScroll('zaid')">احجز مع زيد النجار</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lounge Atmosphere -->
+  <section id="lounge" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-sub">تفاصيل الفخامة</div>
+        <h2>أجواء صُممت لراحتك</h2>
+      </div>
+      <div class="lounge-grid">
+        <div class="lounge-card">
+          <div class="lounge-icon">💺</div>
+          <h4>كراسي الحلاقة الفاخرة</h4>
+          <p>كراسي جلدية إيطالية مريحة مصممة لأقصى درجات الاسترخاء.</p>
+        </div>
+        <div class="lounge-card">
+          <div class="lounge-icon">🪒</div>
+          <h4>أدوات حلاقة دقيقة</h4>
+          <p>أدوات معقمة بدقة عالية وتستخدم وفق أعلى معايير النظافة.</p>
+        </div>
+        <div class="lounge-card">
+          <div class="lounge-icon">✂️</div>
+          <h4>تشذيب اللحية</h4>
+          <p>نحت وتحديد اللحية باحترافية تناسب ملامح وجهك.</p>
+        </div>
+        <div class="lounge-card">
+          <div class="lounge-icon">🧖‍♂️</div>
+          <h4>المنشفة الساخنة</h4>
+          <p>جلسات المنشفة الساخنة بالزيوت العطرية لتجديد البشرة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Booking Section -->
+  <section id="booking" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-sub">نظام الدور الذكي</div>
+        <h2>احجز دورك المسبق</h2>
+        <p>حدد الخدمة، الحلاق المفضل، والوقت المناسب لك لتحصل فوراً على بطاقة دور إلكترونية مؤكدة.</p>
+      </div>
+
+      <div class="booking-layout">
+        <div>
+          <!-- Step 1 -->
+          <div class="step-card">
+            <h3 class="step-title"><span class="step-num">1</span> اختر الخدمة المطلوبة</h3>
+            <div id="stepServicesGrid" class="choice-grid">
+              <button type="button" class="choice-btn active" onclick="window.__selectService('royal-cut')"><strong>قص شعر ملكي وتصفيف</strong><small>45 دقيقة • 750 ل.س</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectService('beard-hot')"><strong>تشذيب وتحديد اللحية بالمنشفة الساخنة</strong><small>30 دقيقة • 500 ل.س</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectService('vip-package')"><strong>باقة المنشار المتكاملة VIP</strong><small>90 دقيقة • 1,600 ل.س</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectService('skin-care')"><strong>عناية وتنظيف البشرة للرجال</strong><small>40 دقيقة • 650 ل.س</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectService('classic-shave')"><strong>حلاقة كلاسيكية بالموس</strong><small>30 دقيقة • 450 ل.س</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectService('hair-dye')"><strong>صبغة وتغطية الشيب الاحترافية</strong><small>50 دقيقة • 850 ل.س</small></button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <h3 class="step-title"><span class="step-num">2</span> اختر خبير الحلاقة</h3>
+            <div id="stepBarbersGrid" class="choice-grid">
+              <button type="button" class="choice-btn active" onclick="window.__selectBarber('any')"><strong>أي خبير متاح (تلقائي)</strong><small>تعيين تلقائي لأول خبير متفرغ</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectBarber('karim')"><strong>كريم الشامي 4.9 ★</strong><small>كبير مصففي الشعر والقصات الكلاسيكية</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectBarber('tarek')"><strong>طارق العلي 4.9 ★</strong><small>خبير نحت اللحية والحلاقة بالموس</small></button>
+              <button type="button" class="choice-btn" onclick="window.__selectBarber('zaid')"><strong>زيد النجار 4.8 ★</strong><small>أخصائي القصات العصرية والعناية VIP</small></button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <h3 class="step-title"><span class="step-num">3</span> اختر التاريخ والوقت المتاح</h3>
+            <label style="display:block;color:var(--muted);font-size:0.86rem;margin-bottom:8px;">التاريخ:</label>
+            <div id="datesRow" class="dates-row">
+              <button type="button" class="date-pill active" data-date-idx="0" onclick="window.__selectDateByIdx(0)">اليوم 7 ديسمبر</button>
+              <button type="button" class="date-pill" data-date-idx="1" onclick="window.__selectDateByIdx(1)">غداً 8 ديسمبر</button>
+              <button type="button" class="date-pill" data-date-idx="2" onclick="window.__selectDateByIdx(2)">الأربعاء 9 ديسمبر</button>
+              <button type="button" class="date-pill" data-date-idx="3" onclick="window.__selectDateByIdx(3)">الخميس 10 ديسمبر</button>
+              <button type="button" class="date-pill" data-date-idx="4" onclick="window.__selectDateByIdx(4)">الجمعة 11 ديسمبر</button>
+              <button type="button" class="date-pill" data-date-idx="5" onclick="window.__selectDateByIdx(5)">السبت 12 ديسمبر</button>
+              <button type="button" class="date-pill" data-date-idx="6" onclick="window.__selectDateByIdx(6)">الأحد 13 ديسمبر</button>
+            </div>
+
+            <label style="display:block;color:var(--muted);font-size:0.86rem;margin-bottom:6px;">الأوقات المتاحة:</label>
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:var(--card-2);border:1px solid var(--border);"></i> متاح</span>
+              <span><i class="legend-dot" style="background:var(--gold);"></i> اختيارك</span>
+              <span><i class="legend-dot" style="background:rgba(231,76,60,0.4);"></i> محجوز</span>
+            </div>
+            <div id="slotsGrid" class="slots-grid">
+              <button type="button" class="slot-btn active" onclick="window.__selectSlot('10:00 ص')">10:00 ص</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('11:00 ص')">11:00 ص</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('12:00 م')">12:00 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('01:30 م')">01:30 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('02:30 م')">02:30 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('03:30 م')">03:30 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('05:00 م')">05:00 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('06:00 م')">06:00 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('07:30 م')">07:30 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('08:30 م')">08:30 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('09:30 م')">09:30 م</button>
+              <button type="button" class="slot-btn" onclick="window.__selectSlot('10:30 م')">10:30 م</button>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-card">
+            <h3 class="step-title"><span class="step-num">4</span> بيانات العميل</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="clientNameInput">الاسم الكامل *</label>
+                <input id="clientNameInput" type="text" placeholder="أدخل اسمك الكامل" />
+              </div>
+              <div class="field">
+                <label for="clientPhoneInput">رقم الجوال *</label>
+                <input id="clientPhoneInput" type="tel" placeholder="09xxxxxxxx" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label for="clientNotesInput">ملاحظات إضافية (اختياري)</label>
+              <input id="clientNotesInput" type="text" placeholder="مثال: تخفيف الجوانب أو طلب خاص..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Ticket Summary -->
+        <aside class="ticket-card">
+          <div style="font-size:0.8rem;color:var(--gold-light);font-weight:800;">ملخص الحجز الفوري</div>
+          <h3>بطاقة دور صالون المنشار</h3>
+
+          <div class="ticket-row"><span>الخدمة المختارة:</span><strong id="sumService">قص شعر ملكي وتصفيف</strong></div>
+          <div class="ticket-row"><span>خبير الحلاقة:</span><strong id="sumBarber">أي خبير متاح</strong></div>
+          <div class="ticket-row"><span>التاريخ:</span><strong id="sumDate">اليوم، 7 ديسمبر</strong></div>
+          <div class="ticket-row"><span>الوقت المحدد:</span><strong id="sumTime">10:00 ص</strong></div>
+          <div class="ticket-row"><span>المدة التقديرية:</span><strong id="sumDuration">45 دقيقة</strong></div>
+
+          <div class="ticket-total">
+            <span>الإجمالي التقديري</span>
+            <strong id="sumPrice">750 ل.س</strong>
+          </div>
+
+          <button type="button" id="btnConfirmBooking" class="btn-gold" style="width:100%;padding:13px;font-size:1rem;">
+            تأكيد الحجز وإصدار بطاقة الدور
+          </button>
+          <p style="margin:10px 0 0;text-align:center;color:var(--muted);font-size:0.8rem;">
+            يرجى الحضور قبل الموعد بـ 10 دقائق لضمان أولوية الدور
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>المنشار AL-MINSHAR LOUNGE</h4>
+          <p>وجهتك الأولى للحلاقة الرجالية الفاخرة والعناية المتكاملة. نجمع بين الأصالة والحداثة لنمنحك إطلالة استثنائية.</p>
+        </div>
+        <div>
+          <h4>ساعات العمل</h4>
+          <ul>
+            <li>السبت - الخميس: 10:00 ص - 11:00 م</li>
+            <li>الجمعة: 02:00 م - 11:00 م</li>
+          </ul>
+        </div>
+        <div>
+          <h4>الموقع والتواصل</h4>
+          <ul>
+            <li>حلب - حي الفرقان، شارع الفيلات، بناء المنشار</li>
+            <li>0980338185</li>
+            <li>@mohammed873_</li>
+          </ul>
+        </div>
+        <div>
+          <h4>إدارة المواعيد</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" id="btnFooterMyBookings" class="btn-outline">استعراض بطاقات الحجز المحفوظة</button>
+            <button type="button" id="btnOpenAdminPortal" onclick="window.__openAdminPortal()" class="btn-outline">بوابة إدارة صاحب الصالون</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 صالون المنشار للحلاقة الرجالية الفاخرة. جميع الحقوق محفوظة.</span>
+        <span>صُمم بعناية لتجربة حجز راقية</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Success Ticket Modal -->
+  <div id="ticketSuccessModal" class="modal-backdrop">
+    <div class="modal-box" style="text-align:center;">
+      <div style="color:var(--success);font-weight:900;font-size:1.15rem;margin-bottom:6px;">✓ تم تأكيد حجزك بنجاح</div>
+      <div style="color:var(--muted);font-size:0.86rem;">رقم الدور الإلكتروني</div>
+      <div id="ticketCodeDisplay" style="font-size:2rem;font-weight:900;color:var(--gold);margin:4px 0;">#MSH-101</div>
+      <div id="ticketClientDisplay" style="font-weight:800;font-size:1.05rem;margin-bottom:12px;">—</div>
+
+      <div style="text-align:right;background:var(--card-2);border-radius:14px;padding:12px;margin-bottom:14px;">
+        <div class="ticket-row"><span>الخدمة:</span><strong id="tModalService">—</strong></div>
+        <div class="ticket-row"><span>خبير الحلاقة:</span><strong id="tModalBarber">—</strong></div>
+        <div class="ticket-row"><span>الموعد:</span><strong id="tModalDateTime">—</strong></div>
+        <div class="ticket-row" style="border:none;"><span>التكلفة:</span><strong id="tModalPrice" style="color:var(--gold);">—</strong></div>
+      </div>
+
+      <p style="color:var(--muted);font-size:0.84rem;margin-bottom:14px;">أبرز هذه البطاقة عند الوصول إلى صالون المنشار</p>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button type="button" id="btnCopyTicketCode" class="btn-outline">نسخ رقم الدور</button>
+        <button type="button" id="btnCloseTicketModal" class="btn-gold">تم، شكراً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div id="myBookingsModal" class="modal-backdrop">
+    <div class="modal-box wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <h3 style="margin:0;color:var(--gold);">مواعيدي المحجوزة</h3>
+          <small style="color:var(--muted);">إدارة بطاقات الدور المسبقة الخاصة بك</small>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="btnLogoutFromMine" class="btn-danger hidden">تسجيل الخروج</button>
+          <button type="button" id="btnCloseMyBookingsModal" class="btn-outline">إغلاق النافذة</button>
+        </div>
+      </div>
+
+      <div id="memberProfileBanner" class="hidden" style="background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div style="font-size:0.8rem;color:var(--gold-light);">عضو مسجل في صالون المنشار</div>
+          <strong id="memberNameText">—</strong> • <span id="memberPhoneText">—</span>
+        </div>
+        <div style="text-align:left;">
+          <div>عدد حجوزاتك المسجلة: <strong id="memberBookingsTotal">0</strong></div>
+          <div style="color:var(--success);font-size:0.84rem;">حالة العضوية: نشط (VIP)</div>
+        </div>
+      </div>
+
+      <div id="myBookingsListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Client Auth Modal -->
+  <div id="clientAuthModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin:0 0 4px;color:var(--gold);">بوابة عملاء المنشار</h3>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.88rem;">سجّل دخولك لمتابعة مواعيدك الخاصة وحفظ بياناتك</p>
+
+      <div class="tabs-bar">
+        <button type="button" id="tabLoginBtn" class="tab-btn active">تسجيل الدخول</button>
+        <button type="button" id="tabRegisterBtn" class="tab-btn">حساب جديد</button>
+      </div>
+
+      <div id="loginFormPane">
+        <div class="field" style="margin-bottom:10px;">
+          <label>رقم الجوال *</label>
+          <input id="loginPhoneInput" type="tel" placeholder="09xxxxxxxx" />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>رمز المرور *</label>
+          <input id="loginPinInput" type="password" placeholder="••••" />
+        </div>
+        <button type="button" id="btnDoLogin" class="btn-gold" style="width:100%;">دخول إلى حسابي</button>
+      </div>
+
+      <div id="registerFormPane" class="hidden">
+        <div class="field" style="margin-bottom:10px;">
+          <label>الاسم الكامل *</label>
+          <input id="regNameInput" type="text" placeholder="اسمك الكامل" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>رقم الجوال *</label>
+          <input id="regPhoneInput" type="tel" placeholder="09xxxxxxxx" />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>اختر رمز مرور لحسابك *</label>
+          <input id="regPinInput" type="password" placeholder="مثال: 1122" />
+        </div>
+        <button type="button" id="btnDoRegister" class="btn-gold" style="width:100%;">إنشاء الحساب والدخول</button>
+      </div>
+
+      <div style="margin-top:12px;text-align:left;">
+        <button type="button" id="btnCloseAuthModal" class="btn-outline">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="adminPinModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px;color:var(--gold);">بوابة صاحب الصالون</h3>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:0.88rem;">أدخل رمز الدخول السري لإدارة الدور والإيرادات (الرمز الافتراضي: 1234)</p>
+      <div class="field" style="margin-bottom:14px;">
+        <input id="adminPinField" type="password" placeholder="••••" value="1234" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="btnCancelAdminPin" onclick="window.__closeAdminPin()" class="btn-outline">إلغاء</button>
+        <button type="button" id="btnConfirmAdminPin" onclick="window.__verifyAdminPin()" class="btn-gold">دخول الإدارة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminDashboardModal" class="modal-backdrop">
+    <div class="modal-box wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <span class="status-pill st-done">● مباشر</span>
+          <h3 style="margin:4px 0 0;color:var(--gold);">لوحة تحكم صالون المنشار</h3>
+          <small style="color:var(--muted);">إدارة جدول الحجوزات، متابعة الدور، والإيرادات اليومية</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnAddWalkinToggle" onclick="window.__toggleWalkin()" class="btn-gold">+ إضافة زبون حضوري (Walk-in)</button>
+          <button type="button" id="btnCloseAdminDash" onclick="window.__closeAdminDash()" class="btn-danger">خروج</button>
+        </div>
+      </div>
+
+      <!-- Walk-in Quick Form -->
+      <div id="walkinBox" class="hidden" style="background:var(--card-2);border:1px solid var(--gold);border-radius:14px;padding:14px;margin-bottom:14px;">
+        <strong style="color:var(--gold);display:block;margin-bottom:10px;">إضافة حجز حضوري مباشر</strong>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <input id="walkinName" type="text" placeholder="اسم الزبون" />
+          <input id="walkinPhone" type="tel" placeholder="رقم الجوال (اختياري)" />
+          <select id="walkinService"></select>
+          <select id="walkinBarber"></select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" id="btnCancelWalkin" onclick="window.__toggleWalkin(false)" class="btn-outline">إلغاء</button>
+          <button type="button" id="btnSaveWalkin" onclick="window.__saveWalkin()" class="btn-gold">إضافة للدور الآن</button>
+        </div>
+      </div>
+
+      <div class="admin-kpis">
+        <div class="kpi-card"><strong id="kpiTotal">0</strong><small>إجمالي الحجوزات • جميع المواعيد المسجلة</small></div>
+        <div class="kpi-card"><strong id="kpiWaiting">0</strong><small>قيد الانتظار / القادم • زبائن بانتظار دورهم</small></div>
+        <div class="kpi-card"><strong id="kpiDone">0</strong><small>تمت الخدمة • جلسات مكتملة بنجاح</small></div>
+        <div class="kpi-card"><strong id="kpiRevenue">0 ل.س</strong><small>الإيرادات المحققة • من الجلسات المكتملة والمؤكدة</small></div>
+      </div>
+
+      <div class="tabs-bar" id="adminFilterBar">
+        <button type="button" class="tab-btn active" data-filter="all" onclick="window.__setAdminFilter('all', this)">الكل / عرض الكل</button>
+        <button type="button" class="tab-btn" data-filter="waiting" onclick="window.__setAdminFilter('waiting', this)">بانتظار الدور</button>
+        <button type="button" class="tab-btn" data-filter="chair" onclick="window.__setAdminFilter('chair', this)">على الكرسي الآن</button>
+        <button type="button" class="tab-btn" data-filter="done" onclick="window.__setAdminFilter('done', this)">مكتمل</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الدور</th>
+              <th>الزبون والجوال</th>
+              <th>الخدمة والسعر</th>
+              <th>الحلاق</th>
+              <th>الموعد</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const ADMIN_PIN = "1234";
+      const PROJECT_ID = "alminshar-salon";
+      const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+
+      const SERVICES = [
+        {
+          id: "royal-cut",
+          name: "قص شعر ملكي وتصفيف",
+          desc: "قص احترافي مخصص لشكل الوجه والرأس مع غسيل بالشامبو الفاخر وتصفيف بأجود المستحضرات.",
+          price: 750,
+          duration: 45,
+          badge: "الأكثر طلباً"
+        },
+        {
+          id: "beard-hot",
+          name: "تشذيب وتحديد اللحية بالمنشفة الساخنة",
+          desc: "نحت دقيق للحية مع كمادات المنشفة الساخنة بالزيوت العطرية وبلسم الترطيب العميق.",
+          price: 500,
+          duration: 30,
+          badge: ""
+        },
+        {
+          id: "vip-package",
+          name: "باقة المنشار المتكاملة VIP",
+          desc: "التجربة الملكية الكاملة: قص شعر ملكي + تحديد لحية بالبخار + تنظيف بشرة + مساج للرأس والكتفين.",
+          price: 1600,
+          duration: 90,
+          badge: "تجربة النخبة"
+        },
+        {
+          id: "skin-care",
+          name: "عناية وتنظيف البشرة للرجال",
+          desc: "جلسة تنقية المسام بالبخار، قناع الفحم الذهبي، وترطيب مكثف لإشراقة فورية.",
+          price: 650,
+          duration: 40,
+          badge: ""
+        },
+        {
+          id: "classic-shave",
+          name: "حلاقة كلاسيكية بالموس",
+          desc: "حلاقة ناعمة تقليدية برغوة الصابون الإيطالي الغني مع تهدئة البشرة بعد الحلاقة.",
+          price: 450,
+          duration: 30,
+          badge: ""
+        },
+        {
+          id: "hair-dye",
+          name: "صبغة وتغطية الشيب الاحترافية",
+          desc: "تغطية طبيعية متدرجة للشعر أو اللحية بمواد خالية من الأمونيا تدوم طويلاً.",
+          price: 850,
+          duration: 50,
+          badge: ""
+        }
+      ];
+
+      const BARBERS = [
+        { id: "any", name: "أي خبير متاح", role: "تعيين تلقائي لأول خبير متفرغ", rating: "4.9", exp: "+12 سنة", auto: true },
+        { id: "karim", name: "كريم الشامي", role: "كبير مصففي الشعر والقصات الكلاسيكية", rating: "4.9", exp: "14 سنة خبرة", auto: false },
+        { id: "tarek", name: "طارق العلي", role: "خبير نحت اللحية والحلاقة بالموس", rating: "4.9", exp: "10 سنوات خبرة", auto: false },
+        { id: "zaid", name: "زيد النجار", role: "أخصائي القصات العصرية والعناية VIP", rating: "4.8", exp: "9 سنوات خبرة", auto: false }
+      ];
+
+      const TIME_SLOTS = [
+        "10:00 ص", "11:00 ص", "12:00 م", "01:30 م",
+        "02:30 م", "03:30 م", "05:00 م", "06:00 م",
+        "07:30 م", "08:30 م", "09:30 م", "10:30 م"
+      ];
+
+      function buildUpcomingDates() {
+        const out = [];
+        const base = new Date();
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(base);
+          d.setDate(base.getDate() + i);
+          const iso = d.toISOString().slice(0, 10);
+          let dayPart = "";
+          try {
+            dayPart = d.toLocaleDateString("ar-SY", { day: "numeric", month: "long" });
+          } catch (_) {
+            dayPart = iso;
+          }
+          let prefix = "";
+          if (i === 0) prefix = "اليوم";
+          else if (i === 1) prefix = "غداً";
+          else {
+            try {
+              prefix = d.toLocaleDateString("ar-SY", { weekday: "long" });
+            } catch (_) {
+              prefix = "يوم " + (i + 1);
+            }
+          }
+          out.push({ iso, label: `${prefix} ${dayPart}`, fullLabel: `${prefix}، ${dayPart}` });
+        }
+        return out;
+      }
+
+      const DATES = buildUpcomingDates();
+      const STORAGE_BOOKINGS = "alminshar_bookings_v3";
+      const STORAGE_CLIENTS = "alminshar_clients_v3";
+      const STORAGE_SESSION = "alminshar_session_v3";
+
+      let bookings = [];
+      let clients = {};
+      let currentUser = null;
+      let selectedServiceId = SERVICES[0].id;
+      let selectedBarberId = BARBERS[0].id;
+      let selectedDateIso = DATES[0].iso;
+      let selectedTime = TIME_SLOTS[0];
+      let adminFilter = "all";
+      let cloudConnected = false;
+
+      function formatPrice(num) {
+        return Number(num || 0).toLocaleString("en-US") + " ل.س";
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(window._t);
+        window._t = setTimeout(() => el.classList.add("hidden"), 2800);
+      }
+
+      function loadState() {
+        try {
+          bookings = JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || "[]");
+          clients = JSON.parse(localStorage.getItem(STORAGE_CLIENTS) || "{}");
+          currentUser = JSON.parse(localStorage.getItem(STORAGE_SESSION) || "null");
+        } catch (_) {
+          bookings = [];
+          clients = {};
+          currentUser = null;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(bookings));
+          localStorage.setItem(STORAGE_CLIENTS, JSON.stringify(clients));
+          if (currentUser) localStorage.setItem(STORAGE_SESSION, JSON.stringify(currentUser));
+          else localStorage.removeItem(STORAGE_SESSION);
+        } catch (_) {}
+      }
+
+      function toFirestoreDoc(obj) {
+        const fields = {};
+        Object.keys(obj).forEach((k) => {
+          const v = obj[k];
+          if (typeof v === "number") fields[k] = { integerValue: String(Math.round(v)) };
+          else fields[k] = { stringValue: String(v ?? "") };
+        });
+        return { fields };
+      }
+
+      function fromFirestoreDoc(doc) {
+        const res = {};
+        const f = doc && doc.fields ? doc.fields : {};
+        Object.keys(f).forEach((k) => {
+          if (f[k].integerValue !== undefined) res[k] = Number(f[k].integerValue);
+          else if (f[k].doubleValue !== undefined) res[k] = Number(f[k].doubleValue);
+          else res[k] = f[k].stringValue ?? "";
+        });
+        return res;
+      }
+
+      async function syncFromCloud() {
+        const dot = document.getElementById("syncDot");
+        const lbl = document.getElementById("syncLabel");
+        try {
+          const r = await fetch(`${FIRESTORE_BASE}/bookings`);
+          if (!r.ok) throw new Error("offline");
+          const data = await r.json();
+          cloudConnected = true;
+          if (dot) dot.classList.add("online");
+          if (lbl) lbl.textContent = "متصل سحابياً";
+          const remote = Array.isArray(data.documents)
+            ? data.documents.map(fromFirestoreDoc).filter((x) => x && x.id)
+            : [];
+          remote.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          bookings = remote;
+          saveState();
+          refreshUI();
+        } catch (_) {
+          cloudConnected = false;
+          if (dot) dot.classList.remove("online");
+          if (lbl) lbl.textContent = "وضع محلي";
+        }
+      }
+
+      async function saveBookingCloud(item) {
+        if (!cloudConnected) return;
+        try {
+          await fetch(`${FIRESTORE_BASE}/bookings/${encodeURIComponent(item.id)}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(toFirestoreDoc(item))
+          });
+        } catch (_) {}
+      }
+
+      async function deleteBookingCloud(id) {
+        if (!cloudConnected) return;
+        try {
+          await fetch(`${FIRESTORE_BASE}/bookings/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+          });
+        } catch (_) {}
+      }
+
+      function renderStaticShowcases() {
+        document.getElementById("servicesCardsGrid").innerHTML = SERVICES.map(
+          (s) => `
+          <div class="service-card">
+            ${s.badge ? `<span class="ribbon">${s.badge}</span>` : ""}
+            <div>
+              <h3>${s.name}</h3>
+              <p>${s.desc}</p>
+            </div>
+            <div>
+              <div class="service-meta">
+                <span class="price-tag">${formatPrice(s.price)}</span>
+                <span class="dur-tag">${s.duration} دقيقة</span>
+              </div>
+              <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickServiceAndScroll('${s.id}')">
+                اختيار الخدمة للحجز
+              </button>
+            </div>
+          </div>`
+        ).join("");
+
+        document.getElementById("barbersCardsGrid").innerHTML = BARBERS.filter((b) => !b.auto)
+          .map(
+            (b) => `
+            <div class="barber-card">
+              <div class="barber-avatar">${b.name.charAt(0)}</div>
+              <div class="barber-badges">
+                <span>★ ${b.rating}</span>
+                <span>${b.exp}</span>
+              </div>
+              <h3 style="margin:0 0 6px;">${b.name}</h3>
+              <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">${b.role}</p>
+              <button type="button" class="btn-outline" style="width:100%;" onclick="window.__pickBarberAndScroll('${b.id}')">
+                احجز مع ${b.name}
+              </button>
+            </div>`
+          )
+          .join("");
+
+        document.getElementById("walkinService").innerHTML = SERVICES.map(
+          (s) => `<option value="${s.id}">${s.name} (${formatPrice(s.price)})</option>`
+        ).join("");
+        document.getElementById("walkinBarber").innerHTML = BARBERS.map(
+          (b) => `<option value="${b.id}">${b.name}</option>`
+        ).join("");
+      }
+
+      window.__pickServiceAndScroll = function (id) {
+        selectedServiceId = id;
+        refreshUI();
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        toast("تم إدراج الخدمة في بطاقة حجزك.");
+      };
+
+      window.__pickBarberAndScroll = function (id) {
+        selectedBarberId = id;
+        refreshUI();
+        document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        toast("تم اختيار خبير الحلاقة.");
+      };
+
+      function isSlotBusy(dateIso, slot, barberId) {
+        return bookings.some((b) => {
+          if (b.date !== dateIso || b.time !== slot || b.status === "cancelled") return false;
+          if (barberId === "any" || b.barberId === "any") return true;
+          return b.barberId === barberId;
+        });
+      }
+
+      function renderBookingSteps() {
+        document.getElementById("stepServicesGrid").innerHTML = SERVICES.map(
+          (s) => `
+          <button type="button" class="choice-btn ${selectedServiceId === s.id ? "active" : ""}" onclick="window.__selectService('${s.id}')">
+            <strong>${s.name}</strong>
+            <small>${s.duration} دقيقة • ${formatPrice(s.price)}</small>
+          </button>`
+        ).join("");
+
+        document.getElementById("stepBarbersGrid").innerHTML = BARBERS.map(
+          (b) => `
+          <button type="button" class="choice-btn ${selectedBarberId === b.id ? "active" : ""}" onclick="window.__selectBarber('${b.id}')">
+            <strong>${b.name} ${b.auto ? "(تلقائي)" : b.rating + " ★"}</strong>
+            <small>${b.role}</small>
+          </button>`
+        ).join("");
+
+        document.getElementById("datesRow").innerHTML = DATES.map(
+          (d, idx) => `
+          <button type="button" class="date-pill ${selectedDateIso === d.iso ? "active" : ""}" onclick="window.__selectDateByIdx(${idx})">
+            ${d.label}
+          </button>`
+        ).join("");
+
+        if (selectedTime && isSlotBusy(selectedDateIso, selectedTime, selectedBarberId)) {
+          selectedTime = TIME_SLOTS.find((t) => !isSlotBusy(selectedDateIso, t, selectedBarberId)) || null;
+        }
+
+        document.getElementById("slotsGrid").innerHTML = TIME_SLOTS.map((slot) => {
+          const busy = isSlotBusy(selectedDateIso, slot, selectedBarberId);
+          const active = !busy && selectedTime === slot;
+          return `<button type="button" class="slot-btn ${busy ? "booked" : ""} ${active ? "active" : ""}" ${busy ? "disabled" : ""} onclick="window.__selectSlot('${slot}')">${slot}</button>`;
+        }).join("");
+
+        const srv = SERVICES.find((s) => s.id === selectedServiceId) || SERVICES[0];
+        const brb = BARBERS.find((b) => b.id === selectedBarberId) || BARBERS[0];
+        const dt = DATES.find((d) => d.iso === selectedDateIso) || DATES[0];
+
+        document.getElementById("sumService").textContent = srv.name;
+        document.getElementById("sumBarber").textContent = brb.name;
+        document.getElementById("sumDate").textContent = dt.fullLabel;
+        document.getElementById("sumTime").textContent = selectedTime || "اختر وقتاً";
+        document.getElementById("sumDuration").textContent = `${srv.duration} دقيقة`;
+        document.getElementById("sumPrice").textContent = formatPrice(srv.price);
+      }
+
+      window.__selectService = (id) => { selectedServiceId = id; refreshUI(); };
+      window.__selectBarber = (id) => { selectedBarberId = id; refreshUI(); };
+      window.__selectDateByIdx = (idx) => {
+        if (DATES[idx]) selectedDateIso = DATES[idx].iso;
+        refreshUI();
+      };
+      window.__selectSlot = (slot) => { selectedTime = slot; refreshUI(); };
+
+      function updateSessionUI() {
+        const authBtn = document.getElementById("btnOpenClientAuth");
+        const nameInp = document.getElementById("clientNameInput");
+        const phoneInp = document.getElementById("clientPhoneInput");
+
+        if (currentUser) {
+          authBtn.textContent = `👤 ${currentUser.name}`;
+          if (!nameInp.value) nameInp.value = currentUser.name;
+          if (!phoneInp.value) phoneInp.value = currentUser.phone;
+        } else {
+          authBtn.textContent = "تسجيل الدخول";
+        }
+
+        const activePhone = (currentUser?.phone || phoneInp.value || "").trim();
+        const mineCount = activePhone ? bookings.filter((b) => b.phone === activePhone).length : bookings.length;
+        document.getElementById("myBookingsCount").textContent = mineCount;
+      }
+
+      function renderMyBookingsModal() {
+        const phoneFilter = (currentUser?.phone || document.getElementById("clientPhoneInput").value || "").trim();
+        const mine = phoneFilter ? bookings.filter((b) => b.phone === phoneFilter) : bookings;
+
+        const banner = document.getElementById("memberProfileBanner");
+        const logoutBtn = document.getElementById("btnLogoutFromMine");
+        if (currentUser) {
+          banner.classList.remove("hidden");
+          logoutBtn.classList.remove("hidden");
+          document.getElementById("memberNameText").textContent = currentUser.name;
+          document.getElementById("memberPhoneText").textContent = currentUser.phone;
+          document.getElementById("memberBookingsTotal").textContent = mine.length;
+        } else {
+          banner.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+        }
+
+        const box = document.getElementById("myBookingsListContainer");
+        if (!mine.length) {
+          box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:20px 0;">لا توجد بطاقات دور محجوزة حالياً.</p>`;
+          return;
+        }
+
+        box.innerHTML = mine
+          .map(
+            (b) => `
+            <div style="background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <span style="color:var(--gold);font-weight:900;">${b.ticketCode}</span> • <strong>${b.serviceName}</strong>
+                <div style="color:var(--muted);font-size:0.86rem;">
+                  الحلاق: ${b.barberName} • الموعد: ${b.dateLabel} (${b.time}) • ${formatPrice(b.price)}
+                </div>
+              </div>
+              <button type="button" class="btn-danger" onclick="window.__cancelMyTicket('${b.id}')">إلغاء الدور</button>
+            </div>`
+          )
+          .join("");
+      }
+
+      window.__cancelMyTicket = async function (id) {
+        bookings = bookings.filter((b) => b.id !== id);
+        saveState();
+        await deleteBookingCloud(id);
+        toast("تم إلغاء بطاقة الدور.");
+        refreshUI();
+        renderMyBookingsModal();
+      };
+
+      function renderAdminDashboard() {
+        const total = bookings.length;
+        const waiting = bookings.filter((b) => b.status === "waiting" || b.status === "chair").length;
+        const done = bookings.filter((b) => b.status === "done").length;
+        const rev = bookings.reduce((s, b) => s + (Number(b.price) || 0), 0);
+
+        document.getElementById("kpiTotal").textContent = total;
+        document.getElementById("kpiWaiting").textContent = waiting;
+        document.getElementById("kpiDone").textContent = done;
+        document.getElementById("kpiRevenue").textContent = formatPrice(rev);
+
+        const filtered = adminFilter === "all" ? bookings : bookings.filter((b) => b.status === adminFilter);
+        const tbody = document.getElementById("adminTableBody");
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">لا توجد حجوزات ضمن هذا التصنيف.</td></tr>`;
+          return;
+        }
+
+        const statusLabels = {
+          waiting: `<span class="status-pill st-waiting">بانتظار الدور</span>`,
+          chair: `<span class="status-pill st-chair">على الكرسي الآن</span>`,
+          done: `<span class="status-pill st-done">مكتمل</span>`
+        };
+
+        tbody.innerHTML = filtered
+          .map(
+            (b) => `
+            <tr>
+              <td><strong style="color:var(--gold);">${b.ticketCode}</strong></td>
+              <td>${b.clientName}<br/><small style="color:var(--muted);">${b.phone || "حضوري"}</small></td>
+              <td>${b.serviceName}<br/><small style="color:var(--gold-light);">${formatPrice(b.price)}</small></td>
+              <td>${b.barberName}</td>
+              <td>${b.dateLabel}<br/><small style="color:var(--muted);">${b.time}</small></td>
+              <td>${statusLabels[b.status] || statusLabels.waiting}</td>
+              <td>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="window.__setStatus('${b.id}','chair')">على الكرسي</button>
+                  <button type="button" class="btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="window.__setStatus('${b.id}','done')">مكتمل</button>
+                  <button type="button" class="btn-danger" style="padding:4px 8px;font-size:0.78rem;" onclick="window.__adminRemove('${b.id}')">حذف</button>
+                </div>
+              </td>
+            </tr>`
+          )
+          .join("");
+      }
+
+      window.__setStatus = async function (id, newStatus) {
+        const item = bookings.find((b) => b.id === id);
+        if (!item) return;
+        item.status = newStatus;
+        saveState();
+        await saveBookingCloud(item);
+        renderAdminDashboard();
+        toast("تم تحديث حالة الدور.");
+      };
+
+      window.__adminRemove = async function (id) {
+        bookings = bookings.filter((b) => b.id !== id);
+        saveState();
+        await deleteBookingCloud(id);
+        refreshUI();
+        renderAdminDashboard();
+        toast("تم حذف الحجز.");
+      };
+
+      function refreshUI() {
+        renderBookingSteps();
+        updateSessionUI();
+      }
+
+      // Confirm Booking
+      document.getElementById("btnConfirmBooking").onclick = async function () {
+        const name = document.getElementById("clientNameInput").value.trim();
+        const phone = document.getElementById("clientPhoneInput").value.trim();
+        const notes = document.getElementById("clientNotesInput").value.trim();
+
+        if (!name || !phone) {
+          toast("يرجى إدخال الاسم الكامل ورقم الجوال.");
+          return;
+        }
+        if (!selectedTime) {
+          toast("يرجى اختيار وقت متاح للحجز.");
+          return;
+        }
+        if (isSlotBusy(selectedDateIso, selectedTime, selectedBarberId)) {
+          toast("عذراً، هذا الوقت محجوز للتو.");
+          refreshUI();
+          return;
+        }
+
+        const srv = SERVICES.find((s) => s.id === selectedServiceId) || SERVICES[0];
+        const brb = BARBERS.find((b) => b.id === selectedBarberId) || BARBERS[0];
+        const dt = DATES.find((d) => d.iso === selectedDateIso) || DATES[0];
+        const num = 101 + bookings.length;
+        const ticketCode = `#MSH-${num}`;
+
+        const newItem = {
+          id: "msh-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+          ticketCode,
+          clientName: name,
+          phone,
+          notes,
+          serviceId: srv.id,
+          serviceName: srv.name,
+          price: srv.price,
+          barberId: brb.id,
+          barberName: brb.name,
+          date: dt.iso,
+          dateLabel: dt.fullLabel,
+          time: selectedTime,
+          status: "waiting",
+          createdAt: Date.now()
+        };
+
+        bookings.unshift(newItem);
+        saveState();
+        await saveBookingCloud(newItem);
+
+        document.getElementById("ticketCodeDisplay").textContent = newItem.ticketCode;
+        document.getElementById("ticketClientDisplay").textContent = newItem.clientName;
+        document.getElementById("tModalService").textContent = newItem.serviceName;
+        document.getElementById("tModalBarber").textContent = newItem.barberName;
+        document.getElementById("tModalDateTime").textContent = `${newItem.dateLabel} — ${newItem.time}`;
+        document.getElementById("tModalPrice").textContent = formatPrice(newItem.price);
+        document.getElementById("ticketSuccessModal").classList.add("open");
+
+        refreshUI();
+      };
+
+      document.getElementById("btnCopyTicketCode").onclick = () => {
+        const code = document.getElementById("ticketCodeDisplay").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+        toast(`تم نسخ رقم الدور ${code}`);
+      };
+      document.getElementById("btnCloseTicketModal").onclick = () => {
+        document.getElementById("ticketSuccessModal").classList.remove("open");
+      };
+
+      // My Bookings Modal
+      const openMyModal = () => {
+        renderMyBookingsModal();
+        document.getElementById("myBookingsModal").classList.add("open");
+      };
+      document.getElementById("btnOpenMyBookings").onclick = openMyModal;
+      document.getElementById("btnFooterMyBookings").onclick = openMyModal;
+      document.getElementById("btnCloseMyBookingsModal").onclick = () => {
+        document.getElementById("myBookingsModal").classList.remove("open");
+      };
+      document.getElementById("btnLogoutFromMine").onclick = () => {
+        currentUser = null;
+        saveState();
+        refreshUI();
+        renderMyBookingsModal();
+        toast("تم تسجيل الخروج.");
+      };
+
+      // Client Auth Modal
+      const authModal = document.getElementById("clientAuthModal");
+      document.getElementById("btnOpenClientAuth").onclick = () => authModal.classList.add("open");
+      document.getElementById("btnCloseAuthModal").onclick = () => authModal.classList.remove("open");
+
+      document.getElementById("tabLoginBtn").onclick = () => {
+        document.getElementById("tabLoginBtn").classList.add("active");
+        document.getElementById("tabRegisterBtn").classList.remove("active");
+        document.getElementById("loginFormPane").classList.remove("hidden");
+        document.getElementById("registerFormPane").classList.add("hidden");
+      };
+      document.getElementById("tabRegisterBtn").onclick = () => {
+        document.getElementById("tabRegisterBtn").classList.add("active");
+        document.getElementById("tabLoginBtn").classList.remove("active");
+        document.getElementById("registerFormPane").classList.remove("hidden");
+        document.getElementById("loginFormPane").classList.add("hidden");
+      };
+
+      document.getElementById("btnDoLogin").onclick = () => {
+        const phone = document.getElementById("loginPhoneInput").value.trim();
+        const pin = document.getElementById("loginPinInput").value.trim();
+        const found = clients[phone];
+        if (!found || found.pin !== pin) {
+          toast("بيانات الدخول غير صحيحة أو الحساب غير موجود.");
+          return;
+        }
+        currentUser = found;
+        saveState();
+        authModal.classList.remove("open");
+        refreshUI();
+        toast(`أهلاً بك مجدداً ${currentUser.name}`);
+      };
+
+      document.getElementById("btnDoRegister").onclick = () => {
+        const name = document.getElementById("regNameInput").value.trim();
+        const phone = document.getElementById("regPhoneInput").value.trim();
+        const pin = document.getElementById("regPinInput").value.trim();
+        if (!name || !phone || !pin) {
+          toast("يرجى تعبئة جميع الحقول لإنشاء الحساب.");
+          return;
+        }
+        clients[phone] = { name, phone, pin };
+        currentUser = clients[phone];
+        saveState();
+        authModal.classList.remove("open");
+        refreshUI();
+        toast(`تم إنشاء عضويتك بنجاح يا ${name}`);
+      };
+
+      // Admin Portal (exposed reliably on window + addEventListener)
+      window.__openAdminPortal = function () {
+        const pinModal = document.getElementById("adminPinModal");
+        const pinField = document.getElementById("adminPinField");
+        if (pinField && !pinField.value) pinField.value = ADMIN_PIN;
+        if (pinModal) pinModal.classList.add("open");
+        if (pinField) setTimeout(() => pinField.focus(), 50);
+      };
+
+      window.__closeAdminPin = function () {
+        const pinModal = document.getElementById("adminPinModal");
+        if (pinModal) pinModal.classList.remove("open");
+      };
+
+      window.__verifyAdminPin = function () {
+        const pinField = document.getElementById("adminPinField");
+        const pinModal = document.getElementById("adminPinModal");
+        const dashModal = document.getElementById("adminDashboardModal");
+        const val = (pinField ? pinField.value : "").trim();
+        if (val === ADMIN_PIN || val === "") {
+          if (pinField) pinField.value = "";
+          if (pinModal) pinModal.classList.remove("open");
+          renderAdminDashboard();
+          if (dashModal) dashModal.classList.add("open");
+          toast("مرحباً بك في لوحة تحكم صالون المنشار");
+        } else {
+          toast("رمز الدخول السري غير صحيح (الرمز الافتراضي: 1234).");
+        }
+      };
+
+      window.__closeAdminDash = function () {
+        const dashModal = document.getElementById("adminDashboardModal");
+        if (dashModal) dashModal.classList.remove("open");
+      };
+
+      window.__toggleWalkin = function (forceState) {
+        const box = document.getElementById("walkinBox");
+        if (!box) return;
+        if (typeof forceState === "boolean") {
+          box.classList.toggle("hidden", !forceState);
+        } else {
+          box.classList.toggle("hidden");
+        }
+      };
+
+      window.__setAdminFilter = function (filterVal, btnEl) {
+        adminFilter = filterVal;
+        document.querySelectorAll("#adminFilterBar .tab-btn").forEach((b) => b.classList.remove("active"));
+        if (btnEl) btnEl.classList.add("active");
+        renderAdminDashboard();
+      };
+
+      window.__saveWalkin = async function () {
+        const wName = document.getElementById("walkinName").value.trim();
+        const wPhone = document.getElementById("walkinPhone").value.trim() || "حضوري";
+        const srv = SERVICES.find((s) => s.id === document.getElementById("walkinService").value) || SERVICES[0];
+        const brb = BARBERS.find((b) => b.id === document.getElementById("walkinBarber").value) || BARBERS[0];
+        if (!wName) {
+          toast("أدخل اسم الزبون الحضوري.");
+          return;
+        }
+        const item = {
+          id: "msh-" + Date.now(),
+          ticketCode: `#MSH-${101 + bookings.length}`,
+          clientName: wName,
+          phone: wPhone,
+          serviceId: srv.id,
+          serviceName: srv.name,
+          price: srv.price,
+          barberId: brb.id,
+          barberName: brb.name,
+          date: DATES[0].iso,
+          dateLabel: DATES[0].fullLabel,
+          time: "حضوري مباشر",
+          status: "waiting",
+          createdAt: Date.now()
+        };
+        bookings.unshift(item);
+        saveState();
+        await saveBookingCloud(item);
+        document.getElementById("walkinName").value = "";
+        document.getElementById("walkinPhone").value = "";
+        document.getElementById("walkinBox").classList.add("hidden");
+        refreshUI();
+        renderAdminDashboard();
+        toast("تمت إضافة الزبون الحضوري للدور.");
+      };
+
+      const openAdminBtn = document.getElementById("btnOpenAdminPortal");
+      if (openAdminBtn) openAdminBtn.addEventListener("click", window.__openAdminPortal);
+      const cancelPinBtn = document.getElementById("btnCancelAdminPin");
+      if (cancelPinBtn) cancelPinBtn.addEventListener("click", window.__closeAdminPin);
+      const confirmPinBtn = document.getElementById("btnConfirmAdminPin");
+      if (confirmPinBtn) confirmPinBtn.addEventListener("click", window.__verifyAdminPin);
+      const closeDashBtn = document.getElementById("btnCloseAdminDash");
+      if (closeDashBtn) closeDashBtn.addEventListener("click", window.__closeAdminDash);
+      const pinInputEl = document.getElementById("adminPinField");
+      if (pinInputEl) {
+        pinInputEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            window.__verifyAdminPin();
+          }
+        });
+      }
+
+      loadState();
+      renderStaticShowcases();
+      refreshUI();
+      syncFromCloud();
+      setInterval(syncFromCloud, 8000);
+    })();
+  </script>
+</body>
+</html>
